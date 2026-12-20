@@ -1,0 +1,65 @@
+# ShipCheck Website Audit Action
+
+Run an automated **website health, TLS/SSL expiry, security headers, broken links, SEO/AI-readiness, and email DNS (SPF/DMARC/MX)** audit on every deploy or pull request — powered by [ShipCheck](https://shipcheck.creasework.com) (Creasework).
+
+Zero dependencies. Runs in seconds on GitHub Actions, outputs a formatted **Job Summary table** (Grade `A+` → `F`, score `0–100`, critical findings), and optionally fails CI on regressions.
+
+## Quick Start (`.github/workflows/shipcheck.yml`)
+
+```yaml
+name: Website Health Audit
+on:
+  deployment_status:
+  schedule:
+    - cron: '0 8 * * 1' # weekly Monday 08:00 UTC
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run ShipCheck Audit
+        id: shipcheck
+        uses: creasework/shipcheck-action@v1
+        with:
+          url: https://example.com
+          api_key: ${{ secrets.SHIPCHECK_API_KEY }} # optional for quick tests
+          fail_on_critical: 'true'
+          min_score: '75'
+
+      - name: Print outputs
+        run: echo "Grade=${{ steps.shipcheck.outputs.grade }} Score=${{ steps.shipcheck.outputs.score }}"
+```
+
+## Inputs
+
+| Input | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `url` | Yes | — | Public URL to audit (`https://...`) |
+| `api_key` | No | `""` | ShipCheck API key (or `SHIPCHECK_API_KEY` env). If omitted, mints a free key via `/v1/keys/free` (subject to daily cap). |
+| `fail_on_critical` | No | `'true'` | Exit with error code `1` when `critical_count > 0` |
+| `min_score` | No | `'0'` | Exit with error code `1` when `score < min_score` |
+| `endpoint` | No | `https://shipcheck.creasework.com` | API base URL |
+
+## Outputs
+
+| Output | Description |
+| :--- | :--- |
+| `score` | Overall health score (`0–100`) |
+| `grade` | Letter grade (`A+` through `F`) |
+| `critical_count` | Number of critical issues detected |
+| `report_url` | Printable agency-ready report URL (if returned) |
+
+## Plans (EUR — 2 Months Free on Annual)
+
+| Plan | Monthly | Annual | Included |
+| :--- | ---: | ---: | :--- |
+| **Free** | €0 | €0 | Instant key (`POST /v1/keys/free`), quick audit checks |
+| **Starter** | **€19/mo** | €190/yr | **5 sites**, hourly checks, Slack/Discord/Webhook alerts |
+| **Pro** *(Most Popular)* | **€49/mo** | €490/yr | **25 sites**, 15-min checks + **CI/CD Audit API** |
+| **Agency** | **€149/mo** | €1,490/yr | **100 sites**, white-label printable agency reports |
+
+**1-Click Subscribe (mints API key automatically):** [Starter €19/mo](https://shipcheck.creasework.com/buy/instant?pack=starter_monthly&ref=gh_action) · [**Pro €49/mo**](https://shipcheck.creasework.com/buy/instant?pack=pro_monthly&ref=gh_action) · [Agency €149/mo](https://shipcheck.creasework.com/buy/instant?pack=agency_monthly&ref=gh_action) · [All plans](https://shipcheck.creasework.com/pricing)
+
+## Support & License
+
+MIT © [Creasework](https://creasework.com) · [shipcheck.creasework.com](https://shipcheck.creasework.com) · `hello@creasework.com`

@@ -1,0 +1,38 @@
+name: 'ShipCheck Website Audit'
+description: 'Run an automated website health, SSL expiry, security headers, broken links, SEO/AI-readiness & DMARC/SPF audit on every deploy via ShipCheck (Creasework).'
+author: 'Creasework <hello@creasework.com>'
+branding:
+  icon: 'shield'
+  color: 'green'
+inputs:
+  url:
+    description: 'Public URL to audit (e.g. https://example.com).'
+    required: true
+  api_key:
+    description: 'ShipCheck API key (optional — if omitted, mints a free key on the fly via /v1/keys/free within the daily rate limit).'
+    required: false
+    default: ''
+  fail_on_critical:
+    description: 'Fail the workflow step when critical_count > 0 ("true" or "false").'
+    required: false
+    default: 'true'
+  min_score:
+    description: 'Minimum acceptable score (0-100). Set > 0 to fail the step when score < min_score.'
+    required: false
+    default: '0'
+  endpoint:
+    description: 'ShipCheck API base URL (override for testing).'
+    required: false
+    default: 'https://shipcheck.creasework.com'
+outputs:
+  score:
+    description: 'Overall website health score (0-100).'
+  grade:
+    description: 'Overall letter grade (A+ through F).'
+  critical_count:
+    description: 'Number of critical issues detected.'
+  report_url:
+    description: 'Printable report URL if returned by the API.'
+runs:
+  using: 'node20'
+  main: 'index.js'
