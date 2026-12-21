@@ -58,8 +58,10 @@ jobs:
 | **Pro** *(Most Popular)* | **€49/mo** | €490/yr | **25 sites**, 15-min checks + **CI/CD Audit API** |
 | **Agency** | **€149/mo** | €1,490/yr | **100 sites**, white-label printable agency reports |
 
-**1-Click Subscribe (mints API key automatically):** [Starter €19/mo](https://shipcheck.creasework.com/buy/instant?pack=starter_monthly&ref=gh_action) · [**Pro €49/mo**](https://shipcheck.creasework.com/buy/instant?pack=pro_monthly&ref=gh_action) · [Agency €149/mo](https://shipcheck.creasework.com/buy/instant?pack=agency_monthly&ref=gh_action) · [All plans](https://shipcheck.creasework.com/pricing)
+**Plans (instant API key after checkout):** [Starter €19/mo](https://shipcheck.creasework.com/pricing?ref=gh_action) · [**Pro €49/mo**](https://shipcheck.creasework.com/pricing?ref=gh_action) · [Agency €149/mo](https://shipcheck.creasework.com/pricing?ref=gh_action) · [All plans](https://shipcheck.creasework.com/pricing)
 
 ## Support & License
 
 MIT © [Creasework](https://creasework.com) · [shipcheck.creasework.com](https://shipcheck.creasework.com) · `hello@creasework.com`
+
+> **Founding Member rate:** 20% off first 3 months auto-applied at checkout via `FOUNDING20`.

@@ -7,8 +7,8 @@
 const fs = require('fs');
 const crypto = require('crypto');
 
-const UPGRADE_PRO = 'https://shipcheck.creasework.com/buy/instant?pack=pro_monthly&ref=gh_action';
-const UPGRADE_STARTER = 'https://shipcheck.creasework.com/buy/instant?pack=starter_monthly&ref=gh_action';
+const UPGRADE_PRO = 'https://shipcheck.creasework.com/pricing?ref=gh_action';
+const UPGRADE_STARTER = 'https://shipcheck.creasework.com/pricing?ref=gh_action';
 const PRICING_URL = 'https://shipcheck.creasework.com/pricing';
 
 function getInput(name, fallback = '') {
