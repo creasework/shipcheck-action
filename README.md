@@ -51,14 +51,15 @@ jobs:
 
 ## Plans (EUR — 2 Months Free on Annual)
 
-| Plan | Monthly | Annual | Included |
+| Plan | Monthly *(FOUNDING20 × 3 mo)* | Annual | Included |
 | :--- | ---: | ---: | :--- |
-| **Free** | €0 | €0 | Instant key (`POST /v1/keys/free`), quick audit checks |
-| **Starter** | **€19/mo** | €190/yr | **5 sites**, hourly checks, Slack/Discord/Webhook alerts |
-| **Pro** *(Most Popular)* | **€49/mo** | €490/yr | **25 sites**, 15-min checks + **CI/CD Audit API** |
-| **Agency** | **€149/mo** | €1,490/yr | **100 sites**, white-label printable agency reports |
+| **Free** | €0 | €0 | **15 audits/mo**, instant key (`POST /v1/keys/free`) |
+| **Solo** | **€7.20/mo** *(reg. €9)* | €90/yr | **2 sites**, daily checks, **250 audits/mo** |
+| **Starter** | **€15.20/mo** *(reg. €19)* | €190/yr | **5 sites**, hourly checks, Slack/Discord/Webhook alerts |
+| **Pro** *(Most Popular)* | **€39.20/mo** *(reg. €49)* | €490/yr | **25 sites**, 15-min checks + **CI/CD Audit API** |
+| **Agency** | **€119.20/mo** *(reg. €149)* | €1,490/yr | **100 sites**, white-label printable agency reports |
 
-**Plans (instant API key after checkout):** [Starter €19/mo](https://shipcheck.creasework.com/pricing?ref=gh_action) · [**Pro €49/mo**](https://shipcheck.creasework.com/pricing?ref=gh_action) · [Agency €149/mo](https://shipcheck.creasework.com/pricing?ref=gh_action) · [All plans](https://shipcheck.creasework.com/pricing)
+**Plans (instant API key after checkout):** [Solo €7.20/mo](https://shipcheck.creasework.com/pricing?ref=gh_action) · [Starter €15.20/mo](https://shipcheck.creasework.com/pricing?ref=gh_action) · [**Pro €39.20/mo**](https://shipcheck.creasework.com/pricing?ref=gh_action) · [Agency €119.20/mo](https://shipcheck.creasework.com/pricing?ref=gh_action) · [All plans](https://shipcheck.creasework.com/pricing)
 
 ## Support & License
 
