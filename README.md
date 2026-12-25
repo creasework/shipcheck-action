@@ -4,6 +4,18 @@ Run an automated **website health, TLS/SSL expiry, security headers, broken link
 
 Zero dependencies. Runs in seconds on GitHub Actions, outputs a formatted **Job Summary table** (Grade `A+` → `F`, score `0–100`, critical findings), and optionally fails CI on regressions.
 
+## Live SVG Badge
+
+Embed a live ShipCheck health grade & score badge (`image/svg+xml`, `Cache-Control: public, max-age=3600`) in any README or docs page — no API key required:
+
+[![ShipCheck](https://shipcheck.creasework.com/badge/stripe.com.svg)](https://shipcheck.creasework.com/score/stripe.com)
+
+```markdown
+[![ShipCheck](https://shipcheck.creasework.com/badge/<domain>.svg)](https://shipcheck.creasework.com/score/<domain>)
+```
+
+Replace `<domain>` with your hostname (for example `stripe.com`) to render your latest live audit score and link directly to the public scorecard.
+
 ## Quick Start (`.github/workflows/shipcheck.yml`)
 
 ```yaml
@@ -60,6 +72,8 @@ jobs:
 | **Agency** | **€119.20/mo** *(reg. €149)* | €1,490/yr | **100 sites**, white-label printable agency reports |
 
 **Plans (instant API key after checkout):** [Solo €7.20/mo](https://shipcheck.creasework.com/pricing?ref=gh_action) · [Starter €15.20/mo](https://shipcheck.creasework.com/pricing?ref=gh_action) · [**Pro €39.20/mo**](https://shipcheck.creasework.com/pricing?ref=gh_action) · [Agency €119.20/mo](https://shipcheck.creasework.com/pricing?ref=gh_action) · [All plans](https://shipcheck.creasework.com/pricing)
+
+**Need all 7 Creasework APIs?** [**Builder Pass €23.20/mo**](https://creasework.com/#builder-pass) *(reg. €29/mo, `FOUNDING20` × 3 mo)* bundles all 7 Solo APIs (including ShipCheck) & 83 hosted MCP tools.
 
 ## Support & License
 
