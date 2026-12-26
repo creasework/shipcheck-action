@@ -1,6 +1,6 @@
 # ShipCheck Website Audit Action
 
-Run an automated **website health, TLS/SSL expiry, security headers, broken links, SEO/AI-readiness, and email DNS (SPF/DMARC/MX)** audit on every deploy or pull request — powered by [ShipCheck](https://shipcheck.creasework.com) (Creasework).
+Run an automated **website health, TLS/SSL expiry, security headers, broken links, SEO/AI-readiness, and email DNS (SPF/DMARC/MX)** audit on every deploy or pull request — powered by [ShipCheck](https://shipcheck.creasework.com) (Creasework, hosted on **OVHcloud Canada**, zero third-party LLM calls).
 
 Zero dependencies. Runs in seconds on GitHub Actions, outputs a formatted **Job Summary table** (Grade `A+` → `F`, score `0–100`, critical findings), and optionally fails CI on regressions.
 
@@ -61,22 +61,25 @@ jobs:
 | `critical_count` | Number of critical issues detected |
 | `report_url` | Printable agency-ready report URL (if returned) |
 
-## Plans (EUR — 2 Months Free on Annual)
+## Remote MCP Server (6 Tools, OAuth 2.1) & Free README SVG Badges
 
-| Plan | Monthly *(FOUNDING20 × 3 mo)* | Annual | Included |
-| :--- | ---: | ---: | :--- |
-| **Free** | €0 | €0 | **15 audits/mo**, instant key (`POST /v1/keys/free`) |
-| **Solo** | **€7.20/mo** *(reg. €9)* | €90/yr | **2 sites**, daily checks, **250 audits/mo** |
-| **Starter** | **€15.20/mo** *(reg. €19)* | €190/yr | **5 sites**, hourly checks, Slack/Discord/Webhook alerts |
-| **Pro** *(Most Popular)* | **€39.20/mo** *(reg. €49)* | €490/yr | **25 sites**, 15-min checks + **CI/CD Audit API** |
-| **Agency** | **€119.20/mo** *(reg. €149)* | €1,490/yr | **100 sites**, white-label printable agency reports |
+- **Remote MCP:** `https://shipcheck.creasework.com/mcp` ([setup guide](https://shipcheck.creasework.com/mcp-server))
+- **Free Live README SVG Badges (zero login):** `https://creasework.com/badges/`
 
-**Plans (instant API key after checkout):** [Solo €7.20/mo](https://shipcheck.creasework.com/pricing?ref=gh_action) · [Starter €15.20/mo](https://shipcheck.creasework.com/pricing?ref=gh_action) · [**Pro €39.20/mo**](https://shipcheck.creasework.com/pricing?ref=gh_action) · [Agency €119.20/mo](https://shipcheck.creasework.com/pricing?ref=gh_action) · [All plans](https://shipcheck.creasework.com/pricing)
+## Plans (EUR — `FOUNDING20` -20% × 3 mo Auto-Applied · Annual = 2 Months Free)
 
-**Need all 7 Creasework APIs?** [**Builder Pass €23.20/mo**](https://creasework.com/#builder-pass) *(reg. €29/mo, `FOUNDING20` × 3 mo)* bundles all 7 Solo APIs (including ShipCheck) & 83 hosted MCP tools.
+| Plan | Founding (`× 3 mo`) | Regular Monthly | Annual | Included |
+| :--- | ---: | ---: | ---: | :--- |
+| **Free** | €0 | €0 | €0 | **10 audits/mo** + 1 monitored site (`POST /v1/keys/free`) |
+| **Solo** | **€7.20/mo** | €9/mo | €90/yr | **250 audits/mo** + 2 daily sites |
+| **Starter** | **€15.20/mo** | €19/mo | €190/yr | **500 audits/mo** + 5 daily sites, Slack/Discord/Webhook alerts |
+| **Pro** | **€39.20/mo** | €49/mo | €490/yr | **5,000 audits/mo** + 25 hourly sites + **CI/CD Audit API** |
+| **Agency** | **€119.20/mo** | €149/mo | €1,490/yr | **25,000 audits/mo** + 100 sites, white-label printable agency reports |
+| **Creasework Builder Pass** *(Recommended)* | **€23.20/mo** | €29/mo | €290/yr | **All 7 Creasework APIs & 83 MCP tools** (**7/7 instant keys**) |
+
+- **ShipCheck Plans & Live Demo:** https://shipcheck.creasework.com/pricing?ref=gh_action
+- **Builder Pass (€23.20/mo, 7/7 instant) & All-Access Agency Pass (€159.20/mo):** https://creasework.com/pricing/
 
 ## Support & License
 
 MIT © [Creasework](https://creasework.com) · [shipcheck.creasework.com](https://shipcheck.creasework.com) · `hello@creasework.com`
-
-> **Founding Member rate:** 20% off first 3 months auto-applied at checkout via `FOUNDING20`.

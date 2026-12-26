@@ -7,9 +7,8 @@
 const fs = require('fs');
 const crypto = require('crypto');
 
-const UPGRADE_PRO = 'https://shipcheck.creasework.com/pricing?ref=gh_action';
-const UPGRADE_STARTER = 'https://shipcheck.creasework.com/pricing?ref=gh_action';
-const PRICING_URL = 'https://shipcheck.creasework.com/pricing';
+const PRICING_URL = 'https://shipcheck.creasework.com/pricing?ref=gh_action';
+const SUITE_PRICING_URL = 'https://creasework.com/pricing/';
 
 function getInput(name, fallback = '') {
   const key = 'INPUT_' + name.replace(/ /g, '_').toUpperCase();
@@ -141,7 +140,7 @@ function buildSummaryMarkdown(targetUrl, result) {
   lines.push(
     '',
     '---',
-    `Monitor 5–100 client sites 24/7 with Slack/Discord/Webhook alerts: [Starter €19/mo](${UPGRADE_STARTER}) · [**Pro €49/mo (25 sites + CI API)**](${UPGRADE_PRO}) · [All plans (2 mo free annual)](${PRICING_URL})`,
+    `Monitor 2–100 client sites 24/7 with Slack/Discord/Webhook alerts: [Solo €7.20/mo / Pro (25 sites + CI API)](${PRICING_URL}) · [**Builder Pass €23.20/mo (all 7 APIs, 7/7 instant)**](${SUITE_PRICING_URL})`,
     '',
   );
   return lines.join('\n');
@@ -165,7 +164,7 @@ async function main() {
     const { res, data, text } = await fetchJson(`${base}/v1/keys/free`, { method: 'POST' });
     if (!res.ok || !data || !(data.api_key || data.key)) {
       console.error(`::error::Could not mint free key (HTTP ${res.status}): ${text.slice(0, 200)}`);
-      console.error(`Get an instant paid CI key: ${UPGRADE_STARTER}`);
+      console.error(`Get an instant paid CI key (Solo €7.20/mo or Builder Pass €23.20/mo): ${PRICING_URL}`);
       process.exitCode = 1;
       return;
     }
@@ -186,7 +185,7 @@ async function main() {
     const msg = (data && (data.error || data.message)) || text.slice(0, 240);
     console.error(`::error::ShipCheck audit failed (HTTP ${res.status}): ${msg}`);
     if (res.status === 401 || res.status === 402 || res.status === 429) {
-      console.error(`Upgrade for continuous CI monitoring (2 mo free annual): ${UPGRADE_PRO}`);
+      console.error(`Upgrade for continuous CI monitoring (FOUNDING20 -20% × 3 mo): ${PRICING_URL} | Builder Pass €23.20/mo (7/7 instant): ${SUITE_PRICING_URL}`);
     }
     process.exitCode = 1;
     return;
